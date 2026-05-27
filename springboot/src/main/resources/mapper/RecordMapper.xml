@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.RecordMapper">
+    <select id="selectAll" resultType="com.example.entity.Record">
+        select `record`.*,`book`.name as bookName,user.name as userName,`book`.img as bookImg,book.author as bookAuthor from `record`
+                 left join `book` on `record`.`book_id`=`book`.`id`
+                 left join `user` on `record`.`user_id`=`user`.`id`
+        <where>
+            <if test="userName !='' and userName!=null">user.name like concat('%',#{userName},'%')</if>
+            <if test="userId !=null and userId!=''">and user.id=#{userId}</if>
+        </where>
+        order by id desc
+    </select>
+
+    <insert id="insert" parameterType="com.example.entity.Record">
+        insert into `record`(`user_id`,`book_id`,`time`,`status`,`reason`) values (#{userId},#{bookId},#{time},#{status},#{reason})
+    </insert>
+
+
+
+    <update id="update" parameterType="com.example.entity.Record">
+        update `record` set user_id=#{userId},book_id=#{bookId},time=#{time},status=#{status},reason=#{reason} where id=#{id}
+    </update>
+
+
+</mapper>

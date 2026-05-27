@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.NoticeMapper">
+    <select id="selectAll" resultType="com.example.entity.Notice">
+        select * from `notice`
+        <where>
+            <if test="title !='' and title!=null">title like concat('%',#{title},'%')</if>
+        </where>
+        order by id desc
+    </select>
+
+    <insert id="insert" parameterType="com.example.entity.Notice">
+        insert into `notice`(`title`,`content`,`time`) values (#{title},#{content},#{time})
+    </insert>
+
+
+
+    <update id="update" parameterType="com.example.entity.Notice">
+        update `notice` set title=#{title},content=#{content} where id=#{id}
+    </update>
+
+
+</mapper>

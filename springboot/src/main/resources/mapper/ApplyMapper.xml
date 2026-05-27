@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.ApplyMapper">
+    <select id="selectAll" resultType="com.example.entity.Apply">
+        select `apply`.*,`user`.`name` as `userName` from `apply`
+            left join `user` on `apply`.`user_id` = `user`.`id`
+        <where>
+            <if test="title !='' and title!=null">title like concat('%',#{title},'%')</if>
+            <if test="userId !=null">user_id=#{userId}</if>
+        </where>
+        order by id desc
+    </select>
+
+    <insert id="insert" parameterType="com.example.entity.Apply">
+        insert into `apply`(`title`,`content`,`time`,`status`,`user_id`,`reason`)
+        values (#{title},#{content},#{time},#{status},#{userId},#{reason})
+    </insert>
+
+
+
+    <update id="update" parameterType="com.example.entity.Apply">
+        update `apply` set title=#{title},content=#{content},status=#{status},user_id=#{userId},reason=#{reason},time=#{time} where id=#{id}
+    </update>
+
+
+</mapper>
